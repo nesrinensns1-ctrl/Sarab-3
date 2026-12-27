@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سراب — SARAB</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: rgba(17, 18, 22, 0.88);
+      --text: #f0f0f2;
+      --muted: #b0b3bc;
+      --gold: #c9a45c;
+      --border: #2a2d36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        linear-gradient(rgba(7, 7, 9, 0.82), rgba(7, 7, 9, 0.90)),
+        url("https://i.ibb.co/RkG1HdSQ/bfbf4860e204a3f890d39063e58ef748.jpg") center/cover fixed no-repeat,
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* شاشة الترحيب (Splash Screen) */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        linear-gradient(rgba(5, 5, 7, 0.68), rgba(5, 5, 7, 0.85)),
+        url("https://i.ibb.co/Kj85qbzc/0cc7623359f0af7f1563d3c6456e21f3.jpg") center/cover no-repeat,
+        radial-gradient(circle at center, #1b1712 0%, #050507 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #splash .splash-quote {
+      font-size: 1.55rem;
+      color: var(--gold);
+      max-width: 640px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      animation: fadeUp 1.1s ease;
+    }
+    #splash .splash-sub {
+      color: #e2e4ea;
+      font-size: 1rem;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      animation: fadeUp 1.5s ease;
+    }
+    #splash button {
+      background: rgba(10, 10, 12, 0.55);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 11px 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      transition: 0.3s;
+    }
+    #splash button:hover {
+      background: var(--gold);
+      color: #000;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 7, 9, 0.88);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .lang-switch select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* اللافتة الرئيسية (Hero Banner) */
+    .hero {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        linear-gradient(rgba(7, 7, 9, 0.45), rgba(7, 7, 9, 0.85)),
+        url("https://i.ibb.co/gMRYDv0s/020e31682f9911b8472c51aa2b60b603.jpg") center/cover no-repeat,
+        #14110e;
+      border: 1px solid var(--border);
+      margin-bottom: 34px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+    .hero p {
+      color: #e3e5ec;
+      font-size: 1.08rem;
+      max-width: 560px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* عنوان الأقسام */
+    .section-title {
+      font-size: 1.22rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* شبكة الأقسام 2x2 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .card-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: #1a1c22;
+      display: block;
+    }
+    .card-body {
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .card-body h3 {
+      font-size: 1.06rem;
+      color: var(--text);
+    }
+
+    /* صناديق النموذج والتعليقات */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .box h2 {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    label { display: block; margin: 10px 0 4px; font-size: 0.9rem; color: var(--muted); }
+    input, textarea, select.form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(10, 11, 14, 0.9);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .btn-primary {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #0b0b0c;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الترحيب -->
+  <div id="splash">
+    <div class="splash-quote" id="splash-quote">«الحقيقة لا تختفي... هي فقط تنتظر من يجرؤ على قراءتها.»</div>
+    <div class="splash-sub" id="splash-sub">أرشيفٌ للوقائع التي ترفض التفسير.</div>
+    <button onclick="enterSite()" id="splash-btn">اعبر إلى الداخل</button>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand">سراب</div>
+    <div class="lang-switch">
+      <select id="lang-select" onchange="changeLanguage(this.value)">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- اللافتة الرئيسية -->
+    <section class="hero">
+      <h1 id="hero-title">سراب</h1>
+      <p id="hero-sub">ليس كل ما تقرؤه خيالاً... وليس كل ما تراه حقيقة.</p>
+    </section>
+
+    <!-- الأقسام -->
+    <h2 class="section-title" id="sections-heading">اختر بوابتك إلى المجهول</h2>
+    <div class="grid" id="categories-grid"></div>
+
+    <!-- إرسال حكاية -->
+    <section class="box">
+      <h2 id="submit-heading">أرسل حكايتك</h2>
+      <form id="story-form">
+        <label id="lbl-name">الاسم أو اللقب</label>
+        <input type="text" required placeholder="مثال: زائر مجهول" />
+
+        <label id="lbl-cat">القسم</label>
+        <select class="form-select" id="form-category"></select>
+
+        <label id="lbl-title">عنوان الحكاية</label>
+        <input type="text" required placeholder="عنوان الملف أو القصة" />
+
+        <label id="lbl-body">نص الحكاية</label>
+        <textarea rows="5" required placeholder="اكتب حكايتك هنا..."></textarea>
+
+        <button type="submit" class="btn-primary" id="btn-submit">إرسال الحكاية</button>
+      </form>
+    </section>
+
+    <!-- التعليقات المشتركة -->
+    <section class="box">
+      <h2 id="comments-heading">التعليقات المشتركة</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;" id="comments-note">
+        سيتم ربط صندوق التعليقات المشترك (Giscus) هنا في الخطوة القادمة.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // الأقسام (يمكنكِ إضافة أي قسم جديد هنا بسهولة)
+    const CATEGORIES = [
+      {
+        id: "real-files",
+        ar: "الملفات الحقيقية",
+        en: "True Files",
+        fr: "Dossiers Réels",
+        image: "https://i.ibb.co/JR13CgFN/Screenshot-20261226-081032-Chat-GPT.jpg"
+      },
+      {
+        id: "history",
+        ar: "القضايا التاريخية",
+        en: "Historical Cases",
+        fr: "Affaires Historiques",
+        image: "https://i.ibb.co/8DxJ44hS/f95297852a397e24a4adcffa2070d627.jpg"
+      },
+      {
+        id: "fantasy",
+        ar: "العوالم الخيالية",
+        en: "Fantasy Worlds",
+        fr: "Mondes Fantastiques",
+        image: "https://i.ibb.co/DHgwv7LS/17ac082e63962b4b31fe2fd321055c81.jpg"
+      },
+      {
+        id: "tech",
+        ar: "مختبر التكنولوجيا",
+        en: "Tech Lab",
+        fr: "Labo Tech",
+        image: "https://i.ibb.co/7Js74M7J/07664702a79f0d14e0f34ec2f273c59f.jpg"
+      }
+    ];
+
+    // نصوص الواجهة للترجمة
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        splashQuote: "«الحقيقة لا تختفي... هي فقط تنتظر من يجرؤ على قراءتها.»",
+        splashSub: "أرشيفٌ للوقائع التي ترفض التفسير.",
+        splashBtn: "اعبر إلى الداخل",
+        heroTitle: "سراب",
+        heroSub: "ليس كل ما تقرؤه خيالاً... وليس كل ما تراه حقيقة.",
+        sectionsHeading: "اختر بوابتك إلى المجهول",
+        submitHeading: "أرسل حكايتك",
+        lblName: "الاسم أو اللقب",
+        lblCat: "القسم",
+        lblTitle: "عنوان الحكاية",
+        lblBody: "نص الحكاية",
+        btnSubmit: "إرسال الحكاية",
+        commentsHeading: "التعليقات المشتركة",
+        commentsNote: "سيتم ربط صندوق التعليقات المشترك (Giscus) هنا في الخطوة القادمة."
+      },
+      en: {
+        dir: "ltr",
+        splashQuote: "“The truth never disappears... it only waits for someone brave enough to read it.”",
+        splashSub: "An archive of events that defy explanation.",
+        splashBtn: "Step Inside",
+        heroTitle: "SARAB",
+        heroSub: "Not everything you read is fiction... and not everything you see is real.",
+        sectionsHeading: "Choose Your Gate to the Unknown",
+        submitHeading: "Submit Your Story",
+        lblName: "Name or Alias",
+        lblCat: "Category",
+        lblTitle: "Story Title",
+        lblBody: "Story Text",
+        btnSubmit: "Submit Story",
+        commentsHeading: "Shared Comments",
+        commentsNote: "Giscus shared comments will be connected here in the next step."
+      },
+      fr: {
+        dir: "ltr",
+        splashQuote: "« La vérité ne disparaît jamais... elle attend seulement quelqu'un d'assez courageux pour la lire. »",
+        splashSub: "Une archive de faits qui défient toute explication.",
+        splashBtn: "Entrer à l'intérieur",
+        heroTitle: "SARAB",
+        heroSub: "Tout ce que vous lisez n'est pas fiction... et tout ce que vous voyez n'est pas réel.",
+        sectionsHeading: "Choisissez votre porte vers l'inconnu",
+        submitHeading: "Envoyer votre histoire",
+        lblName: "Nom ou pseudo",
+        lblCat: "Catégorie",
+        lblTitle: "Titre de l'histoire",
+        lblBody: "Texte de l'histoire",
+        btnSubmit: "Envoyer",
+        commentsHeading: "Commentaires partagés",
+        commentsNote: "Les commentaires partagés (Giscus) seront ajoutés à l'étape suivante."
+      }
+    };
+
+    let currentLang = "ar";
+
+    function enterSite() {
+      document.getElementById("splash").classList.add("hide");
+    }
+
+    setTimeout(enterSite, 5000);
+
+    function renderCategories() {
+      const grid = document.getElementById("categories-grid");
+      const select = document.getElementById("form-category");
+      grid.innerHTML = "";
+      select.innerHTML = "";
+
+      CATEGORIES.forEach(cat => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="card-img" src="${cat.image}" alt="${cat[currentLang]}" onerror="this.style.visibility='hidden'" />
+          <div class="card-body">
+            <h3>${cat[currentLang]}</h3>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = cat[currentLang];
+        select.appendChild(opt);
+      });
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("splash-quote").textContent = t.splashQuote;
+      document.getElementById("splash-sub").textContent = t.splashSub;
+      document.getElementById("splash-btn").textContent = t.splashBtn;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("sections-heading").textContent = t.sectionsHeading;
+      document.getElementById("submit-heading").textContent = t.submitHeading;
+      document.getElementById("lbl-name").textContent = t.lblName;
+      document.getElementById("lbl-cat").textContent = t.lblCat;
+      document.getElementById("lbl-title").textContent = t.lblTitle;
+      document.getElementById("lbl-body").textContent = t.lblBody;
+      document.getElementById("btn-submit").textContent = t.btnSubmit;
+      document.getElementById("comments-heading").textContent = t.commentsHeading;
+      document.getElementById("comments-note").textContent = t.commentsNote;
+
+      renderCategories();
+    }
+
+    renderCategories();
+  </script>
+</body>
+</html>
