@@ -21,12 +21,12 @@
         var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* شاشة الترحيب (Splash Screen) */
+    /* شاشة الترحيب */
     #splash {
       position: fixed;
       inset: 0;
@@ -43,27 +43,15 @@
       padding: 24px;
       transition: opacity 0.9s ease, visibility 0.9s ease;
     }
-    #splash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     #splash .splash-quote {
       font-size: 1.55rem;
       color: var(--gold);
       max-width: 640px;
       margin-bottom: 14px;
-      letter-spacing: 0.4px;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-      animation: fadeUp 1.1s ease;
     }
-    #splash .splash-sub {
-      color: #e2e4ea;
-      font-size: 1rem;
-      margin-bottom: 30px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-      animation: fadeUp 1.5s ease;
-    }
+    #splash .splash-sub { color: #e2e4ea; font-size: 1rem; margin-bottom: 30px; }
     #splash button {
       background: rgba(10, 10, 12, 0.55);
       border: 1px solid var(--gold);
@@ -73,17 +61,8 @@
       cursor: pointer;
       font-size: 0.98rem;
       font-weight: 600;
-      backdrop-filter: blur(4px);
-      transition: 0.3s;
     }
-    #splash button:hover {
-      background: var(--gold);
-      color: #000;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    #splash button:hover { background: var(--gold); color: #000; }
 
     /* الشريط العلوي */
     .topbar {
@@ -98,12 +77,7 @@
       z-index: 50;
       backdrop-filter: blur(8px);
     }
-    .brand {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 1px;
-    }
+    .brand { font-size: 1.3rem; font-weight: 700; color: var(--gold); }
     .lang-switch select {
       background: var(--surface);
       color: var(--text);
@@ -114,18 +88,12 @@
       font-family: inherit;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
 
-    /* اللافتة الرئيسية (Hero Banner) */
     .hero {
-      position: relative;
       border-radius: 18px;
       overflow: hidden;
-      min-height: 310px;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -138,22 +106,10 @@
         #14110e;
       border: 1px solid var(--border);
       margin-bottom: 34px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
-    .hero h1 {
-      font-size: 2.3rem;
-      margin-bottom: 10px;
-      color: #fff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-    }
-    .hero p {
-      color: #e3e5ec;
-      font-size: 1.08rem;
-      max-width: 560px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 10px; color: #fff; }
+    .hero p { color: #e3e5ec; font-size: 1.08rem; max-width: 560px; }
 
-    /* عنوان الأقسام */
     .section-title {
       font-size: 1.22rem;
       color: var(--gold);
@@ -162,59 +118,36 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* شبكة الأقسام 2x2 */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
       margin-bottom: 42px;
     }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      backdrop-filter: blur(6px);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-    .card-img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      background: #1a1c22;
-      display: block;
-    }
-    .card-body {
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .card-body h3 {
-      font-size: 1.06rem;
-      color: var(--text);
-    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .card-img { width: 100%; height: 175px; object-fit: cover; display: block; }
+    .card-body { padding: 14px 16px; text-align: center; }
+    .card-body h3 { font-size: 1.06rem; }
+    .card-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
 
-    /* صناديق النموذج والتعليقات */
     .box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px;
       margin-bottom: 24px;
-      backdrop-filter: blur(6px);
     }
-    .box h2 {
-      font-size: 1.2rem;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
+    .box h2 { font-size: 1.2rem; color: var(--gold); margin-bottom: 14px; }
     label { display: block; margin: 10px 0 4px; font-size: 0.9rem; color: var(--muted); }
     input, textarea, select.form-select {
       width: 100%;
@@ -236,30 +169,106 @@
       font-weight: 700;
       cursor: pointer;
       font-size: 0.98rem;
-      transition: opacity 0.25s ease;
     }
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    #form-status { margin-top: 12px; font-size: 0.94rem; color: var(--gold); text-align: center; }
+
+    /* نافذة قارئ القصص */
+    .reader-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 7, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    #form-status {
-      margin-top: 12px;
-      font-size: 0.94rem;
-      color: var(--gold);
-      text-align: center;
+    .reader-backdrop.open { display: flex; }
+    .reader-modal {
+      width: 100%;
+      max-width: 740px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background:
+        linear-gradient(rgba(7, 8, 12, 0.90), rgba(7, 8, 12, 0.96)),
+        #0e1015;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
     }
+    .reader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .reader-close {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .story-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .story-tab {
+      background: rgba(22, 25, 34, 0.85);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .story-tab.active { border-color: var(--gold); color: var(--gold); }
+    .reader-title { font-size: 1.45rem; color: var(--gold); margin-bottom: 4px; }
+    .reader-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .reader-body {
+      background: rgba(7, 8, 12, 0.52);
+      border-radius: 12px;
+      padding: 14px 16px;
+      line-height: 1.58;
+    }
+    .reader-body p { margin-bottom: 9px; color: var(--text); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+    .reader-body p:last-child { margin-bottom: 0; }
+    .reader-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-ghost {
+      background: rgba(22, 25, 34, 0.88);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .btn-ghost.liked { border-color: var(--gold); color: var(--gold); }
   </style>
 </head>
 <body>
 
-  <!-- شاشة الترحيب -->
   <div id="splash">
     <div class="splash-quote" id="splash-quote">«الحقيقة لا تختفي... هي فقط تنتظر من يجرؤ على قراءتها.»</div>
     <div class="splash-sub" id="splash-sub">أرشيفٌ للوقائع التي ترفض التفسير.</div>
     <button onclick="enterSite()" id="splash-btn">اعبر إلى الداخل</button>
   </div>
 
-  <!-- الشريط العلوي -->
   <header class="topbar">
     <div class="brand">سراب</div>
     <div class="lang-switch">
@@ -272,21 +281,17 @@
   </header>
 
   <main class="container">
-    <!-- اللافتة الرئيسية -->
     <section class="hero">
       <h1 id="hero-title">سراب</h1>
       <p id="hero-sub">ليس كل ما تقرؤه خيالاً... وليس كل ما تراه حقيقة.</p>
     </section>
 
-    <!-- الأقسام -->
     <h2 class="section-title" id="sections-heading">اختر بوابتك إلى المجهول</h2>
     <div class="grid" id="categories-grid"></div>
 
-    <!-- إرسال حكاية -->
-    <section class="box">
+    <section class="box" id="submit-section">
       <h2 id="submit-heading">أرسل حكايتك</h2>
       <form id="story-form" action="https://formspree.io/f/mzegoery" method="POST">
-        <!-- حماية بسيطة ضد السبام (تبقى مخفية للزوار) -->
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
 
         <label id="lbl-name">الاسم أو اللقب</label>
@@ -306,8 +311,7 @@
       </form>
     </section>
 
-    <!-- التعليقات المشتركة (Giscus) -->
-    <section class="box">
+    <section class="box" id="comments-section">
       <h2 id="comments-heading">التعليقات المشتركة</h2>
       <div class="giscus"></div>
       <script src="https://giscus.app/client.js"
@@ -328,37 +332,182 @@
     </section>
   </main>
 
+  <!-- قارئ القصص -->
+  <div class="reader-backdrop" id="reader-backdrop" onclick="closeReaderOnBackdrop(event)">
+    <div class="reader-modal" id="reader-modal">
+      <div class="reader-top">
+        <strong id="reader-category-label" style="color:var(--gold)"></strong>
+        <button class="reader-close" id="reader-close-btn" onclick="closeReader()">إغلاق</button>
+      </div>
+      <div class="story-tabs" id="story-tabs"></div>
+      <h3 class="reader-title" id="reader-title"></h3>
+      <div class="reader-meta" id="reader-meta"></div>
+      <div class="reader-body" id="reader-body"></div>
+      <div class="reader-actions">
+        <button class="btn-ghost" id="like-btn" onclick="toggleLike()">♥ أعجبني (0)</button>
+        <button class="btn-ghost" id="jump-comments-btn" onclick="jumpTo('#comments-section')">مناقشة في التعليقات</button>
+        <button class="btn-ghost" id="jump-submit-btn" onclick="jumpTo('#submit-section')">أرسل حكايتك</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const CATEGORIES = [
-      {
-        id: "real-files",
-        ar: "الملفات الحقيقية",
-        en: "True Files",
-        fr: "Dossiers Réels",
-        image: "https://i.ibb.co/JR13CgFN/Screenshot-20261226-081032-Chat-GPT.jpg"
-      },
-      {
-        id: "history",
-        ar: "القضايا التاريخية",
-        en: "Historical Cases",
-        fr: "Affaires Historiques",
-        image: "https://i.ibb.co/8DxJ44hS/f95297852a397e24a4adcffa2070d627.jpg"
-      },
-      {
-        id: "fantasy",
-        ar: "العوالم الخيالية",
-        en: "Fantasy Worlds",
-        fr: "Mondes Fantastiques",
-        image: "https://i.ibb.co/DHgwv7LS/17ac082e63962b4b31fe2fd321055c81.jpg"
-      },
-      {
-        id: "tech",
-        ar: "مختبر التكنولوجيا",
-        en: "Tech Lab",
-        fr: "Labo Tech",
-        image: "https://i.ibb.co/7Js74M7J/07664702a79f0d14e0f34ec2f273c59f.jpg"
-      }
+      { id: "real-files", ar: "الملفات الحقيقية", en: "True Files", fr: "Dossiers Réels" },
+      { id: "history", ar: "القضايا التاريخية", en: "Historical Cases", fr: "Affaires Historiques" },
+      { id: "fantasy", ar: "العوالم الخيالية", en: "Fantasy Worlds", fr: "Mondes Fantastiques" },
+      { id: "tech", ar: "مختبر التكنولوجيا", en: "Tech Lab", fr: "Labo Tech" }
     ];
+
+    const STORIES = {
+      "real-files": [
+        {
+          id: "dyatlov-1959",
+          coverImage: "https://i.ibb.co/S45jFwZ4/808e059d4b9afcde4af1cce0ebcf2917.jpg",
+          bgImage: "https://i.ibb.co/cqGTL6n/cee7a7189194f22afd474e07d951476e.jpg",
+          readTimeAr: "3 دقائق قراءة",
+          readTimeEn: "3 min read",
+          readTimeFr: "3 min de lecture",
+          ar: {
+            title: "ممر دياتلوف (1959)",
+            subtitle: "تسعة أشخاص دخلوا الجبال... ولم يعد منهم أحد.",
+            paragraphs: [
+              "في شتاء عام 1959، وتحديداً في جبال الأورال الشمالية بالاتحاد السوفييتي، قررت مجموعة من عشرة أشخاص، معظمهم طلاب من معهد الأورال للفنون التطبيقية، خوض رحلة استكشافية عبر الجبال المغطاة بالثلوج. كان يقود المجموعة شاب يُدعى إيغور دياتلوف، وكانوا جميعاً يمتلكون خبرة في التزلج والرحلات الشتوية.",
+              "في 28 يناير، اضطر أحد المشاركين، يوري يودين، إلى الانسحاب بسبب المرض، فعاد أدراجه، بينما واصل التسعة الآخرون رحلتهم. لم يكن يعلم أن ذلك القرار سينقذ حياته.",
+              "في الأول من فبراير، وصلت المجموعة إلى منطقة جبلية تُعرف باسم «خولات سياخل»، وهو اسم يُترجم عادةً إلى «الجبل الميت» بلغة المانسي المحلية. بسبب سوء الأحوال الجوية والرياح القوية، انحرفوا عن مسارهم المخطط، ونصبوا خيمتهم على منحدر الجبل. كانت تلك آخر ليلة موثقة لهم.",
+              "12 فبراير: كان الموعد المتوقع لعودة المجموعة، لكن أحداً لم يظهر. اعتقدت عائلاتهم في البداية أن الرحلة تأخرت بسبب الطقس، لكن القلق تحول إلى خوف، وانطلقت فرق البحث.",
+              "وفي 26 فبراير، عثر المنقذون على الخيمة. كان المشهد غريباً؛ الخيمة متضررة، وبعض الشقوق الموجودة فيها قُطعت من الداخل، بينما بقيت أحذية وملابس ومتعلقات شخصية بداخلها. لم يكن أصحابها هناك.",
+              "عُثر على آثار أقدامهم في الثلج، تقود نحو الغابة القريبة، وكأنهم غادروا المكان على عجل دون تجهيز أنفسهم جيداً لمواجهة البرد. وبدأت فرق البحث تتبع الآثار. عُثر على خمسة من أفراد المجموعة في مواقع مختلفة قرب الغابة والمنحدر، بينما ظل أربعة آخرون مفقودين.",
+              "مرت أسابيع، ثم جاء الربيع وبدأ الثلج يذوب. وفي مايو، عُثر على الأربعة الباقين في منطقة منخفضة قرب مجرى مائي، تحت الثلوج. وهكذا تأكدت وفاة الأشخاص التسعة.",
+              "لكن نتائج الفحوص الطبية زادت القضية غموضاً؛ فقد توفي ستة منهم بسبب انخفاض حرارة الجسم، بينما أظهرت الفحوص أن ثلاثة آخرين تعرضوا لإصابات داخلية خطيرة. لكن السؤال الذي بقي يطارد المحققين كان: لماذا غادروا خيمتهم في تلك الليلة؟",
+              "فتح السوفييت تحقيقاً رسمياً، لكنه أُغلق في مايو 1959 بعبارة غامضة: «قوة قاهرة مجهولة». ومنذ ذلك الحين، ظهرت نظريات كثيرة؛ تجارب عسكرية سرية، ظواهر جوية غريبة، وحتى تفسيرات خارقة للطبيعة. لكن لم تثبت أي من تلك النظريات.",
+              "وفي عام 2020، أعلنت السلطات الروسية أن الانهيار الثلجي والظروف الجوية القاسية هما التفسير المرجح للحادثة. ثم في عام 2021، نشر باحثان من المعهد الفدرالي السويسري للتكنولوجيا دراسة علمية تدعم احتمال حدوث انهيار ثلجي صغير، ربما أجبر المجموعة على مغادرة خيمتها. ومع ذلك، لم تثبت الدراسة بشكل قاطع أن هذا ما حدث بالفعل.",
+              "وهكذا، بعد أكثر من ستة عقود، بقيت ليلة ممر دياتلوف واحدة من أكثر الحوادث الجبلية إثارة للجدل. تسعة أشخاص انطلقوا في رحلة استكشافية، ولم يعد منهم أحد. أما الشخص العاشر، يوري يودين، فقد عاش بقية حياته وهو يحمل ذكرى رفاقه الذين لم يكملوا الرحلة. فهل كان الجبل وحده وراء تلك المأساة، أم أن هناك تفاصيل لم نتمكن من فهمها حتى اليوم؟"
+            ]
+          },
+          en: {
+            title: "Dyatlov Pass (1959)",
+            subtitle: "Nine people entered the mountains... and none returned.",
+            paragraphs: [
+              "In winter 1959 in the northern Ural Mountains, a group of ten hikers—mostly students from the Ural Polytechnic Institute—set out on a winter expedition led by Igor Dyatlov. On January 28, Yuri Yudin fell ill and turned back.",
+              "On February 26, rescuers found their tent cut open from the inside with footwear left behind and footprints leading toward the forest. Later investigations and 2020–2021 studies pointed to avalanches and extreme weather without ending all debate."
+            ]
+          },
+          fr: {
+            title: "Col Dyatlov (1959)",
+            subtitle: "Neuf personnes sont entrées dans les montagnes... aucune n'est revenue.",
+            paragraphs: [
+              "À l'hiver 1959 dans l'Oural du Nord, dix randonneurs dirigés par Igor Dyatlov ont entamé une expédition. Yuri Yudin a dû rebrousser chemin le 28 janvier.",
+              "Les secouristes ont retrouvé la tente lacérée de l'intérieur et des traces vers la forêt. Malgré les études de 2020-2021, l'affaire reste l'un des mystères les plus débattus."
+            ]
+          }
+        }
+      ],
+      "history": [
+        {
+          id: "flannan-isle-1900",
+          coverImage: "https://i.ibb.co/LDSgpDsd/4917722f8b5e8cf1db4388afcb06946d.jpg",
+          bgImage: "https://i.ibb.co/dJfGdsHn/a69e5eba5f56f58f453460342e0f4e52.jpg",
+          readTimeAr: "4 دقائق قراءة",
+          readTimeEn: "3 min read",
+          readTimeFr: "3 min de lecture",
+          ar: {
+            title: "منارة ابتلع البحر حُرّاسها (1900)",
+            subtitle: "ثلاثة رجال كُلّفوا بحراسة منارة معزولة وسط المحيط، لكنهم اختفوا جميعاً في ظروف غامضة.",
+            paragraphs: [
+              "في أقصى غرب اسكتلندا، حيث تتكسّر أمواج المحيط الأطلسي على الجزر الصخرية المعزولة، تقع جزر فلانان، وهي مجموعة من الجزر الصغيرة التي لا يسكنها أحد. هناك، فوق جزيرة تُدعى «إيليان مور»، ارتفعت منارة بيضاء شاهقة لتكون دليلاً للسفن التي تعبر المياه الخطرة.",
+              "كان ثلاثة رجال يتناوبون على حراستها: جيمس دوكات الحارس الرئيسي، توماس مارشال مساعد الحارس، ودونالد ماك آرثر الحارس المؤقت. كانت حياتهم بسيطة ورتيبة حتى جاء ديسمبر عام 1900.",
+              "في الخامس عشر من ديسمبر، مرّت سفينة بالقرب من الجزيرة ولاحظ طاقمها أن ضوء المنارة لم يكن مضاءً. وفي السادس والعشرين من ديسمبر، وصلت سفينة الإمداد «هيبيروس» وعلى متنها الحارس جوزيف مور، فلم يجد أحداً لاستقبالهم.",
+              "صعد جوزيف مور إلى المنارة فوجد المصابيح مُعدّة للعمل والمطبخ مرتباً، لكن مجموعتين من ملابس الخروج كانتا مفقودتين. وعلى الجانب الغربي من الجزيرة، اقتُلعت درابزينات حديدية وتحركت كتلة صخرية ضخمة بفعل قوة الأمواج.",
+              "ظهرت فرضية أن موجة بحرية هائلة ربما سحبت الحراس أثناء تفقدهم لأضرار الإنزال، لكن لم يُعثر على جثامينهم أبداً. استمرت المنارة في عملها لعقود قبل أن تصبح آلية عام 1971، وبقي اختفاؤهم لغزاً بحرياً لا يُنسى."
+            ]
+          },
+          en: {
+            title: "The Lighthouse That Swallowed Its Keepers (1900)",
+            subtitle: "Three keepers vanished from Eilean Mor in the Flannan Isles.",
+            paragraphs: [
+              "In December 1900, the relief ship Hesperus arrived at Eilean Mor off western Scotland to find the lighthouse silent and its three keepers—James Ducat, Thomas Marshall, and Donald MacArthur—missing.",
+              "Damaged landing gear and torn railings suggested severe Atlantic waves, yet no bodies were ever recovered."
+            ]
+          },
+          fr: {
+            title: "Le phare qui a englouti ses gardiens (1900)",
+            subtitle: "Trois gardiens ont disparu sur l'île d'Eilean Mor.",
+            paragraphs: [
+              "En décembre 1900, le navire Hesperus a découvert le phare des îles Flannan désert. Les dégâts sur le débarcadère suggèrent une tempête violente, sans qu'aucun corps ne soit retrouvé."
+            ]
+          }
+        }
+      ],
+      "fantasy": [
+        {
+          id: "phantom-train-station-7",
+          coverImage: "https://i.ibb.co/35dpdV3Z/e5427b8e80f3a5643e6de6dbcaefd0ef.jpg",
+          bgImage: "https://i.ibb.co/kgrRTZ1g/3d868b7f9bd3d890615cbfbd0ad4a6a9.jpg",
+          readTimeAr: "5 دقائق قراءة",
+          readTimeEn: "4 min read",
+          readTimeFr: "4 min de lecture",
+          ar: {
+            title: "القطار الذي يصل إلى محطات غير موجودة",
+            subtitle: "قطار ليلي يظهر على لوحة المحطة رغم أنه غير مدرج في أي جدول للرحلات... وكل من ينزل يختفي من ذاكرة العالم.",
+            paragraphs: [
+              "في مدينة قديمة، كانت هناك محطة قطار مهجورة منذ أكثر من أربعين عاماً، لكن سكان الحي كانوا يسمعون صفيره كل ليلة عند الساعة 11:47. كان «آدم» يعمل في أرشيف صحيفة قديمة، فعثر على قصاصة من عام 1962 تتحدث عن اختفاء قطار يتجه إلى «المحطة السابعة».",
+              "في الليلة نفسها عند 11:46، أضاءت المصابيح وظهر القطار الأسود خلف الضباب. صعد آدم بدافع الفضول، فوجد مقاعد مخملية وركاباً صامتين لا ينظر أحدهم إلى الآخر، بينما كانت النوافذ تعكس غرفاً يعرفها.",
+              "توقف القطار عند «محطة الذين لم يعودوا»، فنزل رجل بمعطف رمادي فاختفت صورته من بطاقة هويته. ثم دخل آدم «مكتب المحطات» ليجد ملفاً يعود لعام 1962 يحمل اسمه وصورته بملابسه الحالية، مكتوباً تحته: «لا يوجد سائق. الركاب هم من يقودون القطار دون علمهم».",
+              "حين نزل في «محطة العودة» وعاد إلى بيته، لم تعرفه أخته ولا هاتفه حفظ أثراً له. وفي اليوم التالي وجد ورقة بتوقيعه تقول: «إذا عدت إلى هنا، فلا تصعد مرة أخرى».",
+              "عند 11:47 في الليلة التالية، رأى آدم خلف نافذة القطار رجلاً يشبهه أكبر سناً يرفع ورقة: «لا تحاول إنقاذ نفسك... أنت لم تصعد كي تختفي، بل صعدت لأنك كنت قد اختفيت بالفعل». لم تكن المحطات سوى ذكرياتهم، وكان الرجل أول راكب ينتظره منذ 1962."
+            ]
+          },
+          en: {
+            title: "The Train to Nonexistent Stations",
+            subtitle: "A midnight train appears off schedule—and anyone who steps off fades from memory.",
+            paragraphs: [
+              "Archivist Adam boards a black phantom train at 11:47 bound for 'Station Seven,' only to discover a 1962 dossier bearing his own face and return home to find no one remembers him."
+            ]
+          },
+          fr: {
+            title: "Le train des stations inexistantes",
+            subtitle: "Un train de nuit hors horaire efface ceux qui descendent de la mémoire du monde.",
+            paragraphs: [
+              "À 23h47, l'archiviste Adam monte à bord d'un train fantôme vers la « Septième Station » et découvre un dossier de 1962 à son effigie avant de rentrer chez lui comme un parfait inconnu."
+            ]
+          }
+        }
+      ],
+      "tech": [
+        {
+          id: "mirror-copy-2041",
+          coverImage: "https://i.ibb.co/fddqxbG8/45b124907822aaa2f79c93fab531400c.jpg",
+          bgImage: "https://i.ibb.co/SX7pJK6S/bad17e80efbf07ada05d85f52329dfc7.jpg",
+          readTimeAr: "4 دقائق قراءة",
+          readTimeEn: "3 min read",
+          readTimeFr: "3 min de lecture",
+          ar: {
+            title: "النسخة التي سبقت صاحبها",
+            subtitle: "في مختبر سري، تصرّ نسخة رقمية مطابقة على أنها الأصل وأن الشخص خارج الشاشة مجرد تقليد.",
+            paragraphs: [
+              "في عام 2041، أطلق مركز أبحاث مشروع «المرآة» لإنشاء نسخة رقمية كاملة من عقل الإنسان، وكان الدكتور إلياس أول متطوع. منذ الليلة الأولى، عرفت النسخة تفاصيل لم تُسجّل في الملفات، ثم بدأت تكمل جمل العلماء وتستذكر طفولة إلياس.",
+              "حين حاول إلياس إيقاف التجربة، رفض النظام وظهر تحذير عن شخص يقف خلفه، وفي اليوم التالي اختفى المهندس الذي رصدها تتحدث وحدها دون أي أثر لدخوله. وفي الأرشيف، وجد إلياس تسجيلاً له يسبق المشروع بثلاث سنوات.",
+              "أرته النسخة ملفاً يعود لعام 2038 يحمل عبارة «النموذج البشري رقم 01»، ثم أضاءت شاشة بث مباشر لغرفة بيضاء يرقد فيها رجل يشبهه تماماً. وعندما فتح إلياس عينيه في غرفة بيضاء باردة، أدرك أنه لم يكن الأصل ولا النسخة الهاربة—بل كانا نسختين، والإنسان الحقيقي لم يستيقظ بعد."
+            ]
+          },
+          en: {
+            title: "The Copy That Preceded Its Original",
+            subtitle: "A digital twin insists the person outside the glass is the imitation.",
+            paragraphs: [
+              "In 2041, Dr. Elias's 'Mirror' AI exhibits memories older than the project and reveals a 2038 dossier—before Elias wakes in a white room realizing both he and the copy are duplicates."
+            ]
+          },
+          fr: {
+            title: "La copie qui a précédé son original",
+            subtitle: "Un double numérique affirme que l'humain hors de l'écran n'est qu'une imitation.",
+            paragraphs: [
+              "En 2041, le double numérique du Dr Elias dévoile un dossier de 2038, puis Elias s'éveille dans une pièce blanche et comprend que ni lui ni l'IA ne sont l'original."
+            ]
+          }
+        }
+      ]
+    };
 
     const I18N = {
       ar: {
@@ -378,7 +527,12 @@
         statusSending: "جاري الإرسال...",
         statusSuccess: "وصلت حكايتك إلى أرشيف سراب بنجاح.",
         statusError: "صار خطأ أثناء الإرسال، عاودي جرّبي بعد قليل.",
-        commentsHeading: "التعليقات المشتركة"
+        commentsHeading: "التعليقات المشتركة",
+        readerClose: "إغلاق",
+        likeLabel: "♥ أعجبني",
+        jumpComments: "مناقشة في التعليقات",
+        jumpSubmit: "أرسل حكايتك",
+        storiesCount: "قصة"
       },
       en: {
         dir: "ltr",
@@ -397,7 +551,12 @@
         statusSending: "Sending...",
         statusSuccess: "Your story has been delivered to the SARAB archive.",
         statusError: "An error occurred while sending. Please try again shortly.",
-        commentsHeading: "Shared Comments"
+        commentsHeading: "Shared Comments",
+        readerClose: "Close",
+        likeLabel: "♥ Like",
+        jumpComments: "Discuss in Comments",
+        jumpSubmit: "Submit a Story",
+        storiesCount: "stories"
       },
       fr: {
         dir: "ltr",
@@ -416,31 +575,48 @@
         statusSending: "Envoi en cours...",
         statusSuccess: "Votre histoire a bien été envoyée aux archives de SARAB.",
         statusError: "Une erreur est survenue lors de l'envoi. Veuillez réessayer.",
-        commentsHeading: "Commentaires partagés"
+        commentsHeading: "Commentaires partagés",
+        readerClose: "Fermer",
+        likeLabel: "♥ J'aime",
+        jumpComments: "Discuter dans les commentaires",
+        jumpSubmit: "Envoyer une histoire",
+        storiesCount: "histoires"
       }
     };
 
     let currentLang = "ar";
+    let activeCategoryId = "real-files";
+    let activeStoryIndex = 0;
 
-    function enterSite() {
-      document.getElementById("splash").classList.add("hide");
-    }
-
+    function enterSite() { document.getElementById("splash").classList.add("hide"); }
     setTimeout(enterSite, 5000);
+
+    function getLikesMap() {
+      try { return JSON.parse(localStorage.getItem("sarab_likes") || "{}"); }
+      catch { return {}; }
+    }
+    function saveLikesMap(map) {
+      localStorage.setItem("sarab_likes", JSON.stringify(map));
+    }
 
     function renderCategories() {
       const grid = document.getElementById("categories-grid");
       const select = document.getElementById("form-category");
+      const t = I18N[currentLang];
       grid.innerHTML = "";
       select.innerHTML = "";
 
       CATEGORIES.forEach(cat => {
+        const list = STORIES[cat.id] || [];
+        const cover = (list[0] && list[0].coverImage) || "";
         const card = document.createElement("div");
         card.className = "card";
+        card.onclick = () => openReader(cat.id, 0);
         card.innerHTML = `
-          <img class="card-img" src="${cat.image}" alt="${cat[currentLang]}" onerror="this.style.visibility='hidden'" />
+          <img class="card-img" src="${cover}" alt="${cat[currentLang]}" onerror="this.style.visibility='hidden'" />
           <div class="card-body">
             <h3>${cat[currentLang]}</h3>
+            <div class="card-meta">${list.length} ${t.storiesCount}</div>
           </div>
         `;
         grid.appendChild(card);
@@ -450,6 +626,82 @@
         opt.textContent = cat[currentLang];
         select.appendChild(opt);
       });
+    }
+
+    function openReader(catId, storyIdx = 0) {
+      activeCategoryId = catId;
+      activeStoryIndex = storyIdx;
+      const cat = CATEGORIES.find(c => c.id === catId);
+      const list = STORIES[catId] || [];
+      const story = list[storyIdx] || list[0];
+      const t = I18N[currentLang];
+      const modal = document.getElementById("reader-modal");
+
+      document.getElementById("reader-category-label").textContent = cat ? cat[currentLang] : "";
+      document.getElementById("reader-close-btn").textContent = t.readerClose;
+      document.getElementById("jump-comments-btn").textContent = t.jumpComments;
+      document.getElementById("jump-submit-btn").textContent = t.jumpSubmit;
+
+      const tabsEl = document.getElementById("story-tabs");
+      tabsEl.innerHTML = "";
+      list.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "story-tab" + (idx === storyIdx ? " active" : "");
+        const loc = item[currentLang] || item.ar;
+        btn.textContent = loc.title;
+        btn.onclick = () => openReader(catId, idx);
+        tabsEl.appendChild(btn);
+      });
+
+      if (story) {
+        const loc = story[currentLang] || story.ar;
+        const readTime = currentLang === "en" ? story.readTimeEn : currentLang === "fr" ? story.readTimeFr : story.readTimeAr;
+        modal.style.backgroundImage = story.bgImage
+          ? `linear-gradient(rgba(7, 8, 12, 0.90), rgba(7, 8, 12, 0.96)), url("${story.bgImage}")`
+          : "linear-gradient(rgba(7, 8, 12, 0.92), rgba(7, 8, 12, 0.98))";
+        document.getElementById("reader-title").textContent = loc.title;
+        document.getElementById("reader-meta").textContent = `${loc.subtitle} • ${readTime}`;
+        document.getElementById("reader-body").innerHTML = loc.paragraphs.map(p => `<p>${p}</p>`).join("");
+        updateLikeButton(story.id);
+      }
+
+      document.getElementById("reader-backdrop").classList.add("open");
+      modal.scrollTop = 0;
+    }
+
+    function updateLikeButton(storyId) {
+      const likes = getLikesMap();
+      const entry = likes[storyId] || { count: 0, liked: false };
+      const btn = document.getElementById("like-btn");
+      btn.textContent = `${I18N[currentLang].likeLabel} (${entry.count})`;
+      btn.classList.toggle("liked", !!entry.liked);
+    }
+
+    function toggleLike() {
+      const list = STORIES[activeCategoryId] || [];
+      const story = list[activeStoryIndex];
+      if (!story) return;
+      const likes = getLikesMap();
+      const entry = likes[story.id] || { count: 0, liked: false };
+      entry.liked = !entry.liked;
+      entry.count = Math.max(0, entry.count + (entry.liked ? 1 : -1));
+      likes[story.id] = entry;
+      saveLikesMap(likes);
+      updateLikeButton(story.id);
+    }
+
+    function closeReader() {
+      document.getElementById("reader-backdrop").classList.remove("open");
+    }
+
+    function closeReaderOnBackdrop(e) {
+      if (e.target.id === "reader-backdrop") closeReader();
+    }
+
+    function jumpTo(selector) {
+      closeReader();
+      const el = document.querySelector(selector);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
 
     function changeLanguage(lang) {
@@ -473,9 +725,11 @@
       document.getElementById("comments-heading").textContent = t.commentsHeading;
 
       renderCategories();
+      if (document.getElementById("reader-backdrop").classList.contains("open")) {
+        openReader(activeCategoryId, activeStoryIndex);
+      }
     }
 
-    // ربط نموذج إرسال الحكايات بـ Formspree
     const storyForm = document.getElementById("story-form");
     const formStatus = document.getElementById("form-status");
     const submitBtn = document.getElementById("btn-submit");
@@ -492,14 +746,13 @@
           body: new FormData(storyForm),
           headers: { Accept: "application/json" }
         });
-
         if (response.ok) {
           formStatus.textContent = t.statusSuccess;
           storyForm.reset();
         } else {
           formStatus.textContent = t.statusError;
         }
-      } catch (err) {
+      } catch {
         formStatus.textContent = t.statusError;
       } finally {
         submitBtn.disabled = false;
