@@ -187,11 +187,11 @@
     .reader-backdrop.open { display: flex; }
     .reader-modal {
       width: 100%;
-      max-width: 740px;
+      max-width: 780px;
       max-height: 88vh;
       overflow-y: auto;
       background:
-        linear-gradient(rgba(7, 8, 12, 0.90), rgba(7, 8, 12, 0.96)),
+        linear-gradient(rgba(7, 8, 12, 0.92), rgba(7, 8, 12, 0.97)),
         #0e1015;
       background-size: cover;
       background-position: center;
@@ -203,13 +203,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
+    .reader-controls { display: flex; gap: 8px; }
     .reader-close {
-      background: rgba(14, 16, 21, 0.85);
+      background: rgba(14, 16, 21, 0.9);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 6px 14px;
@@ -217,27 +219,38 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .story-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .story-tab {
-      background: rgba(22, 25, 34, 0.85);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-family: inherit;
+    .reader-close:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* قائمة القصص داخل القسم */
+    .stories-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
     }
-    .story-tab.active { border-color: var(--gold); color: var(--gold); }
+    .story-card {
+      background: rgba(16, 18, 25, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .story-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .story-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .story-card-body { padding: 12px 14px; }
+    .story-card-body h4 { color: var(--gold); font-size: 1.04rem; margin-bottom: 4px; }
+    .story-card-body p { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+
+    /* عرض القصة الكاملة */
     .reader-title { font-size: 1.45rem; color: var(--gold); margin-bottom: 4px; }
     .reader-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
     .reader-body {
-      background: rgba(7, 8, 12, 0.52);
+      background: rgba(7, 8, 12, 0.58);
       border-radius: 12px;
       padding: 14px 16px;
-      line-height: 1.58;
+      line-height: 1.52;
     }
-    .reader-body p { margin-bottom: 9px; color: var(--text); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+    .reader-body p { margin-bottom: 8px; color: var(--text); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
     .reader-body p:last-child { margin-bottom: 0; }
     .reader-actions {
       display: flex;
@@ -248,7 +261,7 @@
       border-top: 1px solid var(--border);
     }
     .btn-ghost {
-      background: rgba(22, 25, 34, 0.88);
+      background: rgba(22, 25, 34, 0.9);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 9px 14px;
@@ -337,26 +350,57 @@
     <div class="reader-modal" id="reader-modal">
       <div class="reader-top">
         <strong id="reader-category-label" style="color:var(--gold)"></strong>
-        <button class="reader-close" id="reader-close-btn" onclick="closeReader()">إغلاق</button>
+        <div class="reader-controls">
+          <button class="reader-close" id="reader-back-btn" onclick="showStoriesList()" style="display:none">قائمة القصص</button>
+          <button class="reader-close" id="reader-close-btn" onclick="closeReader()">إغلاق</button>
+        </div>
       </div>
-      <div class="story-tabs" id="story-tabs"></div>
-      <h3 class="reader-title" id="reader-title"></h3>
-      <div class="reader-meta" id="reader-meta"></div>
-      <div class="reader-body" id="reader-body"></div>
-      <div class="reader-actions">
-        <button class="btn-ghost" id="like-btn" onclick="toggleLike()">♥ أعجبني (0)</button>
-        <button class="btn-ghost" id="jump-comments-btn" onclick="jumpTo('#comments-section')">مناقشة في التعليقات</button>
-        <button class="btn-ghost" id="jump-submit-btn" onclick="jumpTo('#submit-section')">أرسل حكايتك</button>
+
+      <div id="stories-list-view"></div>
+
+      <div id="story-article-view" style="display:none">
+        <h3 class="reader-title" id="reader-title"></h3>
+        <div class="reader-meta" id="reader-meta"></div>
+        <div class="reader-body" id="reader-body"></div>
+        <div class="reader-actions">
+          <button class="btn-ghost" id="like-btn" onclick="toggleLike()">♥ أعجبني (0)</button>
+          <button class="btn-ghost" id="jump-comments-btn" onclick="jumpTo('#comments-section')">مناقشة في التعليقات</button>
+          <button class="btn-ghost" id="jump-submit-btn" onclick="jumpTo('#submit-section')">أرسل حكايتك</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
     const CATEGORIES = [
-      { id: "real-files", ar: "الملفات الحقيقية", en: "True Files", fr: "Dossiers Réels" },
-      { id: "history", ar: "القضايا التاريخية", en: "Historical Cases", fr: "Affaires Historiques" },
-      { id: "fantasy", ar: "العوالم الخيالية", en: "Fantasy Worlds", fr: "Mondes Fantastiques" },
-      { id: "tech", ar: "مختبر التكنولوجيا", en: "Tech Lab", fr: "Labo Tech" }
+      {
+        id: "real-files",
+        ar: "الملفات الحقيقية",
+        en: "True Files",
+        fr: "Dossiers Réels",
+        image: "https://i.ibb.co/JR13CgFN/Screenshot-20261226-081032-Chat-GPT.jpg"
+      },
+      {
+        id: "history",
+        ar: "القضايا التاريخية",
+        en: "Historical Cases",
+        fr: "Affaires Historiques",
+        image: "https://i.ibb.co/8DxJ44hS/f95297852a397e24a4adcffa2070d627.jpg"
+      },
+      {
+        id: "fantasy",
+        ar: "العوالم الخيالية",
+        en: "Fantasy Worlds",
+        fr: "Mondes Fantastiques",
+        image: "https://i.ibb.co/DHgwv7LS/17ac082e63962b4b31fe2fd321055c81.jpg"
+      },
+      {
+        id: "tech",
+        ar: "مختبر التكنولوجيا",
+        en: "Tech Lab",
+        fr: "Labo Tech",
+        image: "https://i.ibb.co/7Js74M7J/07664702a79f0d14e0f34ec2f273c59f.jpg"
+      }
     ];
 
     const STORIES = {
@@ -365,20 +409,21 @@
           id: "dyatlov-1959",
           coverImage: "https://i.ibb.co/S45jFwZ4/808e059d4b9afcde4af1cce0ebcf2917.jpg",
           bgImage: "https://i.ibb.co/cqGTL6n/cee7a7189194f22afd474e07d951476e.jpg",
-          readTimeAr: "3 دقائق قراءة",
+          readTimeAr: "4 دقائق قراءة",
           readTimeEn: "3 min read",
           readTimeFr: "3 min de lecture",
           ar: {
             title: "ممر دياتلوف (1959)",
             subtitle: "تسعة أشخاص دخلوا الجبال... ولم يعد منهم أحد.",
             paragraphs: [
-              "في شتاء عام 1959، وتحديداً في جبال الأورال الشمالية بالاتحاد السوفييتي، قررت مجموعة من عشرة أشخاص، معظمهم طلاب من معهد الأورال للفنون التطبيقية، خوض رحلة استكشافية عبر الجبال المغطاة بالثلوج. كان يقود المجموعة شاب يُدعى إيغور دياتلوف، وكانوا جميعاً يمتلكون خبرة في التزلج والرحلات الشتوية.",
+              "في شتاء عام 1959، وتحديداً في جبال الأورال الشمالية بالاتحاد السوفييتي، قررت مجموعة من عشرة أشخاص، معظمهم طلاب من معهد الأورال للفنون التطبيقية، خوض رحلة استكشافية عبر الجبال المغطاة بالثلوج.",
+              "كان يقود المجموعة شاب يُدعى إيغور دياتلوف، وكانوا جميعاً يمتلكون خبرة في التزلج والرحلات الشتوية.",
               "في 28 يناير، اضطر أحد المشاركين، يوري يودين، إلى الانسحاب بسبب المرض، فعاد أدراجه، بينما واصل التسعة الآخرون رحلتهم. لم يكن يعلم أن ذلك القرار سينقذ حياته.",
               "في الأول من فبراير، وصلت المجموعة إلى منطقة جبلية تُعرف باسم «خولات سياخل»، وهو اسم يُترجم عادةً إلى «الجبل الميت» بلغة المانسي المحلية. بسبب سوء الأحوال الجوية والرياح القوية، انحرفوا عن مسارهم المخطط، ونصبوا خيمتهم على منحدر الجبل. كانت تلك آخر ليلة موثقة لهم.",
               "12 فبراير: كان الموعد المتوقع لعودة المجموعة، لكن أحداً لم يظهر. اعتقدت عائلاتهم في البداية أن الرحلة تأخرت بسبب الطقس، لكن القلق تحول إلى خوف، وانطلقت فرق البحث.",
               "وفي 26 فبراير، عثر المنقذون على الخيمة. كان المشهد غريباً؛ الخيمة متضررة، وبعض الشقوق الموجودة فيها قُطعت من الداخل، بينما بقيت أحذية وملابس ومتعلقات شخصية بداخلها. لم يكن أصحابها هناك.",
-              "عُثر على آثار أقدامهم في الثلج، تقود نحو الغابة القريبة، وكأنهم غادروا المكان على عجل دون تجهيز أنفسهم جيداً لمواجهة البرد. وبدأت فرق البحث تتبع الآثار. عُثر على خمسة من أفراد المجموعة في مواقع مختلفة قرب الغابة والمنحدر، بينما ظل أربعة آخرون مفقودين.",
-              "مرت أسابيع، ثم جاء الربيع وبدأ الثلج يذوب. وفي مايو، عُثر على الأربعة الباقين في منطقة منخفضة قرب مجرى مائي، تحت الثلوج. وهكذا تأكدت وفاة الأشخاص التسعة.",
+              "عُثر على آثار أقدامهم في الثلج، تقود نحو الغابة القريبة، وكأنهم غادروا المكان على عجل دون تجهيز أنفسهم جيداً لمواجهة البرد. وبدأت فرق البحث تتبع الآثار.",
+              "عُثر على خمسة من أفراد المجموعة في مواقع مختلفة قرب الغابة والمنحدر، بينما ظل أربعة آخرون مفقودين. مرت أسابيع، ثم جاء الربيع وبدأ الثلج يذوب. وفي مايو، عُثر على الأربعة الباقين في منطقة منخفضة قرب مجرى مائي، تحت الثلوج. وهكذا تأكدت وفاة الأشخاص التسعة.",
               "لكن نتائج الفحوص الطبية زادت القضية غموضاً؛ فقد توفي ستة منهم بسبب انخفاض حرارة الجسم، بينما أظهرت الفحوص أن ثلاثة آخرين تعرضوا لإصابات داخلية خطيرة. لكن السؤال الذي بقي يطارد المحققين كان: لماذا غادروا خيمتهم في تلك الليلة؟",
               "فتح السوفييت تحقيقاً رسمياً، لكنه أُغلق في مايو 1959 بعبارة غامضة: «قوة قاهرة مجهولة». ومنذ ذلك الحين، ظهرت نظريات كثيرة؛ تجارب عسكرية سرية، ظواهر جوية غريبة، وحتى تفسيرات خارقة للطبيعة. لكن لم تثبت أي من تلك النظريات.",
               "وفي عام 2020، أعلنت السلطات الروسية أن الانهيار الثلجي والظروف الجوية القاسية هما التفسير المرجح للحادثة. ثم في عام 2021، نشر باحثان من المعهد الفدرالي السويسري للتكنولوجيا دراسة علمية تدعم احتمال حدوث انهيار ثلجي صغير، ربما أجبر المجموعة على مغادرة خيمتها. ومع ذلك، لم تثبت الدراسة بشكل قاطع أن هذا ما حدث بالفعل.",
@@ -389,8 +434,8 @@
             title: "Dyatlov Pass (1959)",
             subtitle: "Nine people entered the mountains... and none returned.",
             paragraphs: [
-              "In winter 1959 in the northern Ural Mountains, a group of ten hikers—mostly students from the Ural Polytechnic Institute—set out on a winter expedition led by Igor Dyatlov. On January 28, Yuri Yudin fell ill and turned back.",
-              "On February 26, rescuers found their tent cut open from the inside with footwear left behind and footprints leading toward the forest. Later investigations and 2020–2021 studies pointed to avalanches and extreme weather without ending all debate."
+              "In the winter of 1959 in the northern Ural Mountains, a group of ten hikers led by Igor Dyatlov set out on an expedition. On January 28, Yuri Yudin fell ill and turned back.",
+              "On February 26, searchers found their tent cut open from the inside with shoes left behind and footprints toward the forest. Later studies in 2020–2021 pointed to avalanches and extreme weather without ending all debate."
             ]
           },
           fr: {
@@ -408,33 +453,33 @@
           id: "flannan-isle-1900",
           coverImage: "https://i.ibb.co/LDSgpDsd/4917722f8b5e8cf1db4388afcb06946d.jpg",
           bgImage: "https://i.ibb.co/dJfGdsHn/a69e5eba5f56f58f453460342e0f4e52.jpg",
-          readTimeAr: "4 دقائق قراءة",
-          readTimeEn: "3 min read",
-          readTimeFr: "3 min de lecture",
+          readTimeAr: "5 دقائق قراءة",
+          readTimeEn: "4 min read",
+          readTimeFr: "4 min de lecture",
           ar: {
             title: "منارة ابتلع البحر حُرّاسها (1900)",
             subtitle: "ثلاثة رجال كُلّفوا بحراسة منارة معزولة وسط المحيط، لكنهم اختفوا جميعاً في ظروف غامضة.",
             paragraphs: [
-              "في أقصى غرب اسكتلندا، حيث تتكسّر أمواج المحيط الأطلسي على الجزر الصخرية المعزولة، تقع جزر فلانان، وهي مجموعة من الجزر الصغيرة التي لا يسكنها أحد. هناك، فوق جزيرة تُدعى «إيليان مور»، ارتفعت منارة بيضاء شاهقة لتكون دليلاً للسفن التي تعبر المياه الخطرة.",
-              "كان ثلاثة رجال يتناوبون على حراستها: جيمس دوكات الحارس الرئيسي، توماس مارشال مساعد الحارس، ودونالد ماك آرثر الحارس المؤقت. كانت حياتهم بسيطة ورتيبة حتى جاء ديسمبر عام 1900.",
-              "في الخامس عشر من ديسمبر، مرّت سفينة بالقرب من الجزيرة ولاحظ طاقمها أن ضوء المنارة لم يكن مضاءً. وفي السادس والعشرين من ديسمبر، وصلت سفينة الإمداد «هيبيروس» وعلى متنها الحارس جوزيف مور، فلم يجد أحداً لاستقبالهم.",
-              "صعد جوزيف مور إلى المنارة فوجد المصابيح مُعدّة للعمل والمطبخ مرتباً، لكن مجموعتين من ملابس الخروج كانتا مفقودتين. وعلى الجانب الغربي من الجزيرة، اقتُلعت درابزينات حديدية وتحركت كتلة صخرية ضخمة بفعل قوة الأمواج.",
-              "ظهرت فرضية أن موجة بحرية هائلة ربما سحبت الحراس أثناء تفقدهم لأضرار الإنزال، لكن لم يُعثر على جثامينهم أبداً. استمرت المنارة في عملها لعقود قبل أن تصبح آلية عام 1971، وبقي اختفاؤهم لغزاً بحرياً لا يُنسى."
+              "في أقصى غرب اسكتلندا، حيث تتكسّر أمواج المحيط الأطلسي على الجزر الصخرية المعزولة، تقع جزر فلانان، وهي مجموعة من الجزر الصغيرة التي لا يسكنها أحد. هناك، فوق جزيرة تُدعى «إيليان مور»، ارتفعت منارة بيضاء شاهقة، شُيّدت لتكون دليلاً للسفن التي تعبر المياه الخطرة.",
+              "كان ثلاثة رجال يتناوبون على حراستها: جيمس دوكات الحارس الرئيسي، توماس مارشال مساعد الحارس، ودونالد ماك آرثر الحارس المؤقت. كانت حياتهم بسيطة ورتيبة؛ أيام طويلة من العزلة، وصوت الرياح التي تضرب النوافذ، وأمواج لا تهدأ حول الجزيرة.",
+              "في الخامس عشر من ديسمبر عام 1900، مرّت سفينة بالقرب من الجزيرة ولاحظ طاقمها أن ضوء المنارة لم يكن مضاءً. وفي السادس والعشرين من ديسمبر، وصلت سفينة الإمداد والإغاثة «هيبيروس» وعلى متنها الحارس جوزيف مور، فلم يجد أحداً لاستقبالهم.",
+              "نزل جوزيف مور وصعد إلى المنارة فوجد المكان خالياً، والمصابيح مُعدّة للعمل والمطبخ مرتباً، لكن مجموعتين من ملابس الخروج كانتا مفقودتين.",
+              "وعلى الجانب الغربي من الجزيرة، اقتُلعت درابزينات حديدية وتضررت تجهيزات الإنزال وتحركت كتلة صخرية ضخمة بفعل الأمواج. ظهرت فرضية أن موجة بحرية هائلة ربما سحبت الحراس أثناء تفقدهم للأضرار، لكن لم يُعثر على جثامينهم أبداً.",
+              "استمرت المنارة في عملها لعقود قبل أن تصبح آلية عام 1971، وبقي اختفاء الرجال الثلاثة لغزاً بحرياً لم تجد أسئلته طريقها إلى اليابسة."
             ]
           },
           en: {
             title: "The Lighthouse That Swallowed Its Keepers (1900)",
             subtitle: "Three keepers vanished from Eilean Mor in the Flannan Isles.",
             paragraphs: [
-              "In December 1900, the relief ship Hesperus arrived at Eilean Mor off western Scotland to find the lighthouse silent and its three keepers—James Ducat, Thomas Marshall, and Donald MacArthur—missing.",
-              "Damaged landing gear and torn railings suggested severe Atlantic waves, yet no bodies were ever recovered."
+              "In December 1900, the relief ship Hesperus arrived at Eilean Mor to find the lighthouse silent and its three keepers missing, with damaged landing gear and no bodies ever recovered."
             ]
           },
           fr: {
             title: "Le phare qui a englouti ses gardiens (1900)",
             subtitle: "Trois gardiens ont disparu sur l'île d'Eilean Mor.",
             paragraphs: [
-              "En décembre 1900, le navire Hesperus a découvert le phare des îles Flannan désert. Les dégâts sur le débarcadère suggèrent une tempête violente, sans qu'aucun corps ne soit retrouvé."
+              "En décembre 1900, l'Hesperus a découvert le phare des îles Flannan désert, sans qu'aucun corps ne soit retrouvé."
             ]
           }
         }
@@ -444,32 +489,32 @@
           id: "phantom-train-station-7",
           coverImage: "https://i.ibb.co/35dpdV3Z/e5427b8e80f3a5643e6de6dbcaefd0ef.jpg",
           bgImage: "https://i.ibb.co/kgrRTZ1g/3d868b7f9bd3d890615cbfbd0ad4a6a9.jpg",
-          readTimeAr: "5 دقائق قراءة",
-          readTimeEn: "4 min read",
-          readTimeFr: "4 min de lecture",
+          readTimeAr: "6 دقائق قراءة",
+          readTimeEn: "5 min read",
+          readTimeFr: "5 min de lecture",
           ar: {
             title: "القطار الذي يصل إلى محطات غير موجودة",
             subtitle: "قطار ليلي يظهر على لوحة المحطة رغم أنه غير مدرج في أي جدول للرحلات... وكل من ينزل يختفي من ذاكرة العالم.",
             paragraphs: [
               "في مدينة قديمة، كانت هناك محطة قطار مهجورة منذ أكثر من أربعين عاماً، لكن سكان الحي كانوا يسمعون صفيره كل ليلة عند الساعة 11:47. كان «آدم» يعمل في أرشيف صحيفة قديمة، فعثر على قصاصة من عام 1962 تتحدث عن اختفاء قطار يتجه إلى «المحطة السابعة».",
-              "في الليلة نفسها عند 11:46، أضاءت المصابيح وظهر القطار الأسود خلف الضباب. صعد آدم بدافع الفضول، فوجد مقاعد مخملية وركاباً صامتين لا ينظر أحدهم إلى الآخر، بينما كانت النوافذ تعكس غرفاً يعرفها.",
-              "توقف القطار عند «محطة الذين لم يعودوا»، فنزل رجل بمعطف رمادي فاختفت صورته من بطاقة هويته. ثم دخل آدم «مكتب المحطات» ليجد ملفاً يعود لعام 1962 يحمل اسمه وصورته بملابسه الحالية، مكتوباً تحته: «لا يوجد سائق. الركاب هم من يقودون القطار دون علمهم».",
+              "في الليلة نفسها عند 11:46، أضاءت المصابيح وظهر القطار الأسود خلف الضباب. صعد آدم بدافع الفضول، فوجد مقاعد مخملية وركاباً صامتين لا ينظر أحدهم إلى الآخر، بينما كانت النوافذ تعرض غرفاً يعرفها.",
+              "توقف القطار عند «محطة الذين لم يعودوا»، فنزل رجل بمعطف رمادي فاختفت صورته من بطاقة هويته. ثم دخل آدم «مكتب المحطات» ليجد ملفاً يعود لعام 1962 يحمل اسمه وصورته بملابسه الحالية، مكتوباً تحته: «الرحلة رقم 47 — لا يوجد سائق. الركاب هم من يقودون القطار دون علمهم».",
               "حين نزل في «محطة العودة» وعاد إلى بيته، لم تعرفه أخته ولا هاتفه حفظ أثراً له. وفي اليوم التالي وجد ورقة بتوقيعه تقول: «إذا عدت إلى هنا، فلا تصعد مرة أخرى».",
-              "عند 11:47 في الليلة التالية، رأى آدم خلف نافذة القطار رجلاً يشبهه أكبر سناً يرفع ورقة: «لا تحاول إنقاذ نفسك... أنت لم تصعد كي تختفي، بل صعدت لأنك كنت قد اختفيت بالفعل». لم تكن المحطات سوى ذكرياتهم، وكان الرجل أول راكب ينتظره منذ 1962."
+              "عند 11:47 في الليلة التالية، رأى آدم خلف نافذة القطار رجلاً يشبهه أكبر سناً يرفع ورقة: «لا تحاول إنقاذ نفسك. أنت لم تصعد إلى القطار كي تختفي... بل صعدت لأنك كنت قد اختفيت بالفعل». لم تكن المحطات سوى ذكرياتهم، وكان الرجل أول راكب ينتظره منذ عام 1962."
             ]
           },
           en: {
             title: "The Train to Nonexistent Stations",
             subtitle: "A midnight train appears off schedule—and anyone who steps off fades from memory.",
             paragraphs: [
-              "Archivist Adam boards a black phantom train at 11:47 bound for 'Station Seven,' only to discover a 1962 dossier bearing his own face and return home to find no one remembers him."
+              "Archivist Adam boards a black phantom train at 11:47 bound for Station Seven, discovers a 1962 file bearing his own face, and returns home to find no one remembers him."
             ]
           },
           fr: {
             title: "Le train des stations inexistantes",
             subtitle: "Un train de nuit hors horaire efface ceux qui descendent de la mémoire du monde.",
             paragraphs: [
-              "À 23h47, l'archiviste Adam monte à bord d'un train fantôme vers la « Septième Station » et découvre un dossier de 1962 à son effigie avant de rentrer chez lui comme un parfait inconnu."
+              "À 23h47, l'archiviste Adam monte à bord d'un train fantôme vers la Septième Station et découvre un dossier de 1962 à son effigie."
             ]
           }
         }
@@ -479,9 +524,9 @@
           id: "mirror-copy-2041",
           coverImage: "https://i.ibb.co/fddqxbG8/45b124907822aaa2f79c93fab531400c.jpg",
           bgImage: "https://i.ibb.co/SX7pJK6S/bad17e80efbf07ada05d85f52329dfc7.jpg",
-          readTimeAr: "4 دقائق قراءة",
-          readTimeEn: "3 min read",
-          readTimeFr: "3 min de lecture",
+          readTimeAr: "5 دقائق قراءة",
+          readTimeEn: "4 min read",
+          readTimeFr: "4 min de lecture",
           ar: {
             title: "النسخة التي سبقت صاحبها",
             subtitle: "في مختبر سري، تصرّ نسخة رقمية مطابقة على أنها الأصل وأن الشخص خارج الشاشة مجرد تقليد.",
@@ -495,14 +540,14 @@
             title: "The Copy That Preceded Its Original",
             subtitle: "A digital twin insists the person outside the glass is the imitation.",
             paragraphs: [
-              "In 2041, Dr. Elias's 'Mirror' AI exhibits memories older than the project and reveals a 2038 dossier—before Elias wakes in a white room realizing both he and the copy are duplicates."
+              "In 2041, Dr. Elias's Mirror AI reveals a 2038 dossier before Elias wakes in a white room realizing both he and the copy are duplicates."
             ]
           },
           fr: {
             title: "La copie qui a précédé son original",
             subtitle: "Un double numérique affirme que l'humain hors de l'écran n'est qu'une imitation.",
             paragraphs: [
-              "En 2041, le double numérique du Dr Elias dévoile un dossier de 2038, puis Elias s'éveille dans une pièce blanche et comprend que ni lui ni l'IA ne sont l'original."
+              "En 2041, le double numérique du Dr Elias dévoile un dossier de 2038 avant qu'Elias ne s'éveille dans une pièce blanche."
             ]
           }
         }
@@ -528,6 +573,7 @@
         statusSuccess: "وصلت حكايتك إلى أرشيف سراب بنجاح.",
         statusError: "صار خطأ أثناء الإرسال، عاودي جرّبي بعد قليل.",
         commentsHeading: "التعليقات المشتركة",
+        readerBack: "قائمة القصص",
         readerClose: "إغلاق",
         likeLabel: "♥ أعجبني",
         jumpComments: "مناقشة في التعليقات",
@@ -552,6 +598,7 @@
         statusSuccess: "Your story has been delivered to the SARAB archive.",
         statusError: "An error occurred while sending. Please try again shortly.",
         commentsHeading: "Shared Comments",
+        readerBack: "Stories List",
         readerClose: "Close",
         likeLabel: "♥ Like",
         jumpComments: "Discuss in Comments",
@@ -576,6 +623,7 @@
         statusSuccess: "Votre histoire a bien été envoyée aux archives de SARAB.",
         statusError: "Une erreur est survenue lors de l'envoi. Veuillez réessayer.",
         commentsHeading: "Commentaires partagés",
+        readerBack: "Liste des histoires",
         readerClose: "Fermer",
         likeLabel: "♥ J'aime",
         jumpComments: "Discuter dans les commentaires",
@@ -587,6 +635,7 @@
     let currentLang = "ar";
     let activeCategoryId = "real-files";
     let activeStoryIndex = 0;
+    let readerMode = "list";
 
     function enterSite() { document.getElementById("splash").classList.add("hide"); }
     setTimeout(enterSite, 5000);
@@ -607,16 +656,15 @@
       select.innerHTML = "";
 
       CATEGORIES.forEach(cat => {
-        const list = STORIES[cat.id] || [];
-        const cover = (list[0] && list[0].coverImage) || "";
+        const count = (STORIES[cat.id] || []).length;
         const card = document.createElement("div");
         card.className = "card";
-        card.onclick = () => openReader(cat.id, 0);
+        card.onclick = () => openCategoryReader(cat.id);
         card.innerHTML = `
-          <img class="card-img" src="${cover}" alt="${cat[currentLang]}" onerror="this.style.visibility='hidden'" />
+          <img class="card-img" src="${cat.image}" alt="${cat[currentLang]}" onerror="this.style.visibility='hidden'" />
           <div class="card-body">
             <h3>${cat[currentLang]}</h3>
-            <div class="card-meta">${list.length} ${t.storiesCount}</div>
+            <div class="card-meta">${count} ${t.storiesCount}</div>
           </div>
         `;
         grid.appendChild(card);
@@ -628,44 +676,71 @@
       });
     }
 
-    function openReader(catId, storyIdx = 0) {
+    function openCategoryReader(catId) {
       activeCategoryId = catId;
-      activeStoryIndex = storyIdx;
+      readerMode = "list";
       const cat = CATEGORIES.find(c => c.id === catId);
-      const list = STORIES[catId] || [];
-      const story = list[storyIdx] || list[0];
       const t = I18N[currentLang];
       const modal = document.getElementById("reader-modal");
 
       document.getElementById("reader-category-label").textContent = cat ? cat[currentLang] : "";
+      document.getElementById("reader-back-btn").textContent = t.readerBack;
       document.getElementById("reader-close-btn").textContent = t.readerClose;
-      document.getElementById("jump-comments-btn").textContent = t.jumpComments;
-      document.getElementById("jump-submit-btn").textContent = t.jumpSubmit;
+      document.getElementById("reader-back-btn").style.display = "none";
+      document.getElementById("story-article-view").style.display = "none";
+      modal.style.backgroundImage = "linear-gradient(rgba(7, 8, 12, 0.94), rgba(7, 8, 12, 0.98))";
 
-      const tabsEl = document.getElementById("story-tabs");
-      tabsEl.innerHTML = "";
-      list.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "story-tab" + (idx === storyIdx ? " active" : "");
-        const loc = item[currentLang] || item.ar;
-        btn.textContent = loc.title;
-        btn.onclick = () => openReader(catId, idx);
-        tabsEl.appendChild(btn);
-      });
+      const listView = document.getElementById("stories-list-view");
+      listView.style.display = "block";
+      const stories = STORIES[catId] || [];
 
-      if (story) {
+      listView.innerHTML = `<div class="stories-list-grid">` + stories.map((story, idx) => {
         const loc = story[currentLang] || story.ar;
-        const readTime = currentLang === "en" ? story.readTimeEn : currentLang === "fr" ? story.readTimeFr : story.readTimeAr;
-        modal.style.backgroundImage = story.bgImage
-          ? `linear-gradient(rgba(7, 8, 12, 0.90), rgba(7, 8, 12, 0.96)), url("${story.bgImage}")`
-          : "linear-gradient(rgba(7, 8, 12, 0.92), rgba(7, 8, 12, 0.98))";
-        document.getElementById("reader-title").textContent = loc.title;
-        document.getElementById("reader-meta").textContent = `${loc.subtitle} • ${readTime}`;
-        document.getElementById("reader-body").innerHTML = loc.paragraphs.map(p => `<p>${p}</p>`).join("");
-        updateLikeButton(story.id);
-      }
+        return `
+          <div class="story-card" onclick="openStoryArticle(${idx})">
+            <img src="${story.coverImage}" alt="${loc.title}" onerror="this.style.visibility='hidden'" />
+            <div class="story-card-body">
+              <h4>${loc.title}</h4>
+              <p>${loc.subtitle}</p>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
 
       document.getElementById("reader-backdrop").classList.add("open");
+      modal.scrollTop = 0;
+    }
+
+    function showStoriesList() {
+      openCategoryReader(activeCategoryId);
+    }
+
+    function openStoryArticle(storyIdx) {
+      activeStoryIndex = storyIdx;
+      readerMode = "article";
+      const stories = STORIES[activeCategoryId] || [];
+      const story = stories[storyIdx] || stories[0];
+      if (!story) return;
+
+      const loc = story[currentLang] || story.ar;
+      const t = I18N[currentLang];
+      const modal = document.getElementById("reader-modal");
+      const readTime = currentLang === "en" ? story.readTimeEn : currentLang === "fr" ? story.readTimeFr : story.readTimeAr;
+
+      document.getElementById("reader-back-btn").style.display = "inline-block";
+      document.getElementById("stories-list-view").style.display = "none";
+      document.getElementById("story-article-view").style.display = "block";
+
+      modal.style.backgroundImage = story.bgImage
+        ? `linear-gradient(rgba(7, 8, 12, 0.90), rgba(7, 8, 12, 0.96)), url("${story.bgImage}")`
+        : "linear-gradient(rgba(7, 8, 12, 0.94), rgba(7, 8, 12, 0.98))";
+
+      document.getElementById("reader-title").textContent = loc.title;
+      document.getElementById("reader-meta").textContent = `${loc.subtitle} • ${readTime}`;
+      document.getElementById("reader-body").innerHTML = loc.paragraphs.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("jump-comments-btn").textContent = t.jumpComments;
+      document.getElementById("jump-submit-btn").textContent = t.jumpSubmit;
+      updateLikeButton(story.id);
       modal.scrollTop = 0;
     }
 
@@ -726,7 +801,8 @@
 
       renderCategories();
       if (document.getElementById("reader-backdrop").classList.contains("open")) {
-        openReader(activeCategoryId, activeStoryIndex);
+        if (readerMode === "article") openStoryArticle(activeStoryIndex);
+        else openCategoryReader(activeCategoryId);
       }
     }
 
