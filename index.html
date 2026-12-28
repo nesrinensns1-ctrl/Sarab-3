@@ -236,6 +236,17 @@
       font-weight: 700;
       cursor: pointer;
       font-size: 0.98rem;
+      transition: opacity 0.25s ease;
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #form-status {
+      margin-top: 12px;
+      font-size: 0.94rem;
+      color: var(--gold);
+      text-align: center;
     }
   </style>
 </head>
@@ -274,34 +285,50 @@
     <!-- إرسال حكاية -->
     <section class="box">
       <h2 id="submit-heading">أرسل حكايتك</h2>
-      <form id="story-form">
+      <form id="story-form" action="https://formspree.io/f/mzegoery" method="POST">
+        <!-- حماية بسيطة ضد السبام (تبقى مخفية للزوار) -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
         <label id="lbl-name">الاسم أو اللقب</label>
-        <input type="text" required placeholder="مثال: زائر مجهول" />
+        <input type="text" name="name" required placeholder="مثال: زائر مجهول" />
 
         <label id="lbl-cat">القسم</label>
-        <select class="form-select" id="form-category"></select>
+        <select class="form-select" id="form-category" name="category"></select>
 
         <label id="lbl-title">عنوان الحكاية</label>
-        <input type="text" required placeholder="عنوان الملف أو القصة" />
+        <input type="text" name="title" required placeholder="عنوان الملف أو القصة" />
 
         <label id="lbl-body">نص الحكاية</label>
-        <textarea rows="5" required placeholder="اكتب حكايتك هنا..."></textarea>
+        <textarea name="story" rows="5" required placeholder="اكتب حكايتك هنا..."></textarea>
 
         <button type="submit" class="btn-primary" id="btn-submit">إرسال الحكاية</button>
+        <p id="form-status"></p>
       </form>
     </section>
 
-    <!-- التعليقات المشتركة -->
+    <!-- التعليقات المشتركة (Giscus) -->
     <section class="box">
       <h2 id="comments-heading">التعليقات المشتركة</h2>
-      <p style="color: var(--muted); font-size: 0.92rem;" id="comments-note">
-        سيتم ربط صندوق التعليقات المشترك (Giscus) هنا في الخطوة القادمة.
-      </p>
+      <div class="giscus"></div>
+      <script src="https://giscus.app/client.js"
+              data-repo="nesrinensns1-ctrl/Sarab-3"
+              data-repo-id="R_kgDOWkM90g"
+              data-category="Announcements"
+              data-category-id="DIC_kwDOWkM90s4DOmNc"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="bottom"
+              data-theme="transparent_dark"
+              data-lang="ar"
+              crossorigin="anonymous"
+              async>
+      </script>
     </section>
   </main>
 
   <script>
-    // الأقسام (يمكنكِ إضافة أي قسم جديد هنا بسهولة)
     const CATEGORIES = [
       {
         id: "real-files",
@@ -333,7 +360,6 @@
       }
     ];
 
-    // نصوص الواجهة للترجمة
     const I18N = {
       ar: {
         dir: "rtl",
@@ -349,8 +375,10 @@
         lblTitle: "عنوان الحكاية",
         lblBody: "نص الحكاية",
         btnSubmit: "إرسال الحكاية",
-        commentsHeading: "التعليقات المشتركة",
-        commentsNote: "سيتم ربط صندوق التعليقات المشترك (Giscus) هنا في الخطوة القادمة."
+        statusSending: "جاري الإرسال...",
+        statusSuccess: "وصلت حكايتك إلى أرشيف سراب بنجاح.",
+        statusError: "صار خطأ أثناء الإرسال، عاودي جرّبي بعد قليل.",
+        commentsHeading: "التعليقات المشتركة"
       },
       en: {
         dir: "ltr",
@@ -366,8 +394,10 @@
         lblTitle: "Story Title",
         lblBody: "Story Text",
         btnSubmit: "Submit Story",
-        commentsHeading: "Shared Comments",
-        commentsNote: "Giscus shared comments will be connected here in the next step."
+        statusSending: "Sending...",
+        statusSuccess: "Your story has been delivered to the SARAB archive.",
+        statusError: "An error occurred while sending. Please try again shortly.",
+        commentsHeading: "Shared Comments"
       },
       fr: {
         dir: "ltr",
@@ -383,8 +413,10 @@
         lblTitle: "Titre de l'histoire",
         lblBody: "Texte de l'histoire",
         btnSubmit: "Envoyer",
-        commentsHeading: "Commentaires partagés",
-        commentsNote: "Les commentaires partagés (Giscus) seront ajoutés à l'étape suivante."
+        statusSending: "Envoi en cours...",
+        statusSuccess: "Votre histoire a bien été envoyée aux archives de SARAB.",
+        statusError: "Une erreur est survenue lors de l'envoi. Veuillez réessayer.",
+        commentsHeading: "Commentaires partagés"
       }
     };
 
@@ -439,10 +471,40 @@
       document.getElementById("lbl-body").textContent = t.lblBody;
       document.getElementById("btn-submit").textContent = t.btnSubmit;
       document.getElementById("comments-heading").textContent = t.commentsHeading;
-      document.getElementById("comments-note").textContent = t.commentsNote;
 
       renderCategories();
     }
+
+    // ربط نموذج إرسال الحكايات بـ Formspree
+    const storyForm = document.getElementById("story-form");
+    const formStatus = document.getElementById("form-status");
+    const submitBtn = document.getElementById("btn-submit");
+
+    storyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      formStatus.textContent = t.statusSending;
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(storyForm.action, {
+          method: "POST",
+          body: new FormData(storyForm),
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          formStatus.textContent = t.statusSuccess;
+          storyForm.reset();
+        } else {
+          formStatus.textContent = t.statusError;
+        }
+      } catch (err) {
+        formStatus.textContent = t.statusError;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
 
     renderCategories();
   </script>
